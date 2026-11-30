@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Adán Zenea | Desarrollador Full-Stack Junior</title>
     <meta name="description"
-        content="Portafolio de Adán Harem Zenea Olguín - Desarrollador Web, Backend y Android Junior." />
+        content="Portafolio de Adán Harem Zenea Olguín — Desarrollador Full-Stack Junior (React, TypeScript, PHP, Java, Kotlin) y Soporte TI." />
     <style>
         :root {
             --bg: #0b0f19;
@@ -63,7 +63,7 @@
         .subtitle {
             font-size: 1.1rem;
             color: var(--muted);
-            max-width: 720px;
+            max-width: 740px;
             margin-bottom: 1.75rem;
         }
 
@@ -129,6 +129,12 @@
             flex-direction: column;
             justify-content: space-between;
             gap: 1rem;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .card:hover {
+            border-color: rgba(56, 189, 248, 0.45);
+            transform: translateY(-2px);
         }
 
         .card-type {
@@ -146,14 +152,14 @@
 
         .card p {
             color: var(--muted);
-            font-size: 0.95rem;
+            font-size: 0.94rem;
         }
 
         .tags {
             display: flex;
             flex-wrap: wrap;
             gap: 0.45rem;
-            margin-top: 0.75rem;
+            margin-top: 0.85rem;
         }
 
         .tag {
@@ -167,7 +173,7 @@
         .card-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.6rem;
+            gap: 0.9rem;
             padding-top: 0.75rem;
             border-top: 1px solid var(--border);
         }
@@ -221,6 +227,12 @@
             margin-bottom: 0.35rem;
         }
 
+        .timeline-item p {
+            color: var(--muted);
+            font-size: 0.94rem;
+            margin-top: 0.35rem;
+        }
+
         footer {
             padding: 2.5rem 0;
             text-align: center;
@@ -234,19 +246,17 @@
 
     <header>
         <div class="container">
-            <span class="badge">Disponible para roles Junior / Full-Stack</span>
+            <span class="badge">Disponible para roles Junior · Full-Stack / Web / Móvil</span>
             <h1>Adán Harem Zenea Olguín</h1>
             <p class="subtitle">
-                Egresado de Ingeniería en Sistemas Computacionales. Construyo plataformas web Full-Stack,
-                servicios backend seguros, aplicaciones Android y soluciones en producción con enfoque en arquitectura y
-                seguridad OWASP.
+                Egresado de Ingeniería en Sistemas Computacionales. Construyo aplicaciones web Full-Stack en producción
+                (React, TypeScript, PHP 8, Java/Spring Boot), experiencias 3D con Three.js, apps Android en Kotlin y
+                arquitecturas endurecidas bajo estándares OWASP.
             </p>
             <div class="actions">
                 <a class="btn btn-primary" href="#proyectos">Ver Proyectos</a>
-                <!-- Sube tu PDF actualizado al repositorio con este nombre exacto -->
                 <a class="btn" href="CV_Adan_Zenea_Desarrollador_FullStack_Jr.pdf" target="_blank"
                     rel="noopener">Descargar CV (PDF)</a>
-                <!-- REEMPLAZA TU-USUARIO por tu usuario real de GitHub -->
                 <a class="btn" href="https://github.com/adanharem" target="_blank" rel="noopener">GitHub</a>
                 <a class="btn" href="https://linkedin.com/in/adan-zenea" target="_blank" rel="noopener">LinkedIn</a>
             </div>
@@ -261,14 +271,41 @@
 
                 <article class="card">
                     <div>
+                        <span class="card-type">App Web 3D Colaborativa · Tiempo Real</span>
+                        <h3>Dulce Hogar — Escena 3D Multijugador</h3>
+                        <p>
+                            Aplicación web 3D interactiva para dos usuarios en tiempo real (móvil y escritorio) con
+                            generación procedural de mallas/texturas, gizmo táctil, InstancedMesh y gestión de VRAM.
+                            Sincronización optimista con polling versionado sin WebSockets y backend REST con
+                            transacciones y bloqueo pesimista (<code>SELECT ... FOR UPDATE</code>), middleware en Vite y
+                            pruebas unitarias.
+                        </p>
+                        <div class="tags">
+                            <span class="tag">React 19</span>
+                            <span class="tag">TypeScript</span>
+                            <span class="tag">Three.js / WebGL</span>
+                            <span class="tag">Tailwind v4</span>
+                            <span class="tag">PHP 8 / PDO</span>
+                            <span class="tag">MySQL InnoDB</span>
+                            <span class="tag">node:test</span>
+                        </div>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://dulcehogar.stylecraft.website/" target="_blank" rel="noopener">Ver demo en vivo
+                            →</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div>
                         <span class="card-type">E-Commerce 3D · PWA en Producción</span>
                         <h3>StyleCraft — Estudio de Personalización 3D</h3>
                         <p>
-                            Tienda personalizable con visor 3D 360° (DecalGeometry y Raycasting sobre modelos .glb),
-                            pagos verificados servidor-a-servidor con Mercado Pago (Webhooks HMAC SHA-256),
-                            transacciones MySQL ACID,
-                            exportación de artes DTF en alta resolución y endurecimiento OWASP (CSP, HSTS, CSRF, rate
-                            limiting y OAuth 2.0).
+                            Tienda personalizable y PWA con visor 3D 360° (DecalGeometry y Raycasting sobre modelos
+                            .glb con respaldo en editor 2D), pagos con Mercado Pago Checkout Bricks, verificación
+                            servidor-a-servidor, webhooks idempotentes HMAC SHA-256 e inventario atómico ACID. Panel
+                            administrativo con exportación DTF HD, gráficas, protección contra Formula Injection y
+                            hardening OWASP.
                         </p>
                         <div class="tags">
                             <span class="tag">PHP 8</span>
@@ -280,51 +317,27 @@
                         </div>
                     </div>
                     <div class="card-links">
-                        <a href="https://stylecraft.website" target="_blank" rel="noopener">Ver demo en vivo →</a>
+                        <a href="https://stylecraft.website/" target="_blank" rel="noopener">Ver demo en vivo →</a>
                     </div>
                 </article>
 
                 <article class="card">
                     <div>
-                        <span class="card-type">Backend Empresarial · Tiempo Real</span>
-                        <h3>Plataforma de Gestión y POS para Restaurante</h3>
-                        <p>
-                            Sistema con arquitectura orientada al dominio, recálculo de importes en servidor y Live
-                            Dashboard
-                            con WebSockets (STOMP/SockJS). Seguridad RBAC con Spring Security, clúster CockroachDB de 4
-                            nodos
-                            con análisis de tolerancia a fallos (Raft) y app móvil de reservas sincronizada.
-                        </p>
-                        <div class="tags">
-                            <span class="tag">Java</span>
-                            <span class="tag">Spring Boot</span>
-                            <span class="tag">Spring Security</span>
-                            <span class="tag">WebSockets</span>
-                            <span class="tag">CockroachDB</span>
-                        </div>
-                    </div>
-                    <div class="card-links">
-                        <a href="https://github.com/adanharem" target="_blank" rel="noopener">Ver repositorio en GitHub
-                            →</a>
-                    </div>
-                </article>
-
-                <article class="card">
-                    <div>
-                        <span class="card-type">SPA Multijugador · Tiempo Real</span>
+                        <span class="card-type">Freelance · SPA Tiempo Real</span>
                         <h3>Arena Milenium — Concursos en Vivo</h3>
                         <p>
-                            Aplicación web de concursos multijugador dimensionada para más de 100 conexiones
-                            simultáneas.
-                            Sincronización en vivo entre panel admin, proyector y móviles mediante Cloud Firestore,
-                            heartbeat de reconexión, reloj sincronizado por servidor, accesos QR dinámicos y exportación
-                            CSV.
+                            Plataforma de concursos presenciales para Univer Milenium con 3 roles sincronizados
+                            (Presentador, Proyector y Jugadores móviles), dimensionada para más de 100 conexiones.
+                            Consistencia en Cloud Firestore (<code>runTransaction</code>, <code>WriteBatch</code>,
+                            <code>serverTimestamp</code>), reenvío automático ante desconexiones, QR locales en Base64,
+                            exportación CSV/JSON protegida contra Formula Injection y optimización en Apache (.htaccess).
                         </p>
                         <div class="tags">
                             <span class="tag">JavaScript ES6+</span>
                             <span class="tag">Cloud Firestore</span>
-                            <span class="tag">Firebase Rules</span>
-                            <span class="tag">SPA</span>
+                            <span class="tag">Web APIs</span>
+                            <span class="tag">Apache / GZIP</span>
+                            <span class="tag">Accesibilidad (a11y)</span>
                         </div>
                     </div>
                     <div class="card-links">
@@ -335,22 +348,45 @@
 
                 <article class="card">
                     <div>
+                        <span class="card-type">Backend Empresarial · Tiempo Real</span>
+                        <h3>Plataforma de Gestión y POS para Restaurante</h3>
+                        <p>
+                            Sistema con arquitectura orientada al dominio, recálculo autoritativo de importes en
+                            servidor y Live Dashboard con Spring WebSockets (STOMP/SockJS). Seguridad RBAC con Spring
+                            Security (<code>@PreAuthorize</code>), DTOs para protección de datos, clúster CockroachDB de
+                            4 nodos en Ubuntu (consenso Raft) y app móvil de reservas sincronizada.
+                        </p>
+                        <div class="tags">
+                            <span class="tag">Java</span>
+                            <span class="tag">Spring Boot</span>
+                            <span class="tag">Spring Security</span>
+                            <span class="tag">WebSockets</span>
+                            <span class="tag">CockroachDB</span>
+                        </div>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/adanharem" target="_blank" rel="noopener">Ver perfil en GitHub →</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div>
                         <span class="card-type">Aplicación Móvil · Cliente Real</span>
                         <h3>Cocinando en Movimiento (Android)</h3>
                         <p>
-                            App nativa en Android para negocio de catering con catálogo de servicios, paquetes sugeridos
-                            según ocasión y número de asistentes, más aplicación administrativa conectada en tiempo real
-                            para centralizar pedidos y reducir fricción telefónica.
+                            App nativa en Android para negocio de catering con catálogo de servicios y flujo de pedido
+                            por ocasión, asistentes y paquetes sugeridos, más aplicación administrativa conectada en
+                            tiempo real para centralizar pedidos y reducir fricción telefónica.
                         </p>
                         <div class="tags">
                             <span class="tag">Kotlin</span>
                             <span class="tag">Jetpack Compose</span>
+                            <span class="tag">Gradle Kotlin DSL</span>
                             <span class="tag">Firebase</span>
-                            <span class="tag">Android Studio</span>
                         </div>
                     </div>
                     <div class="card-links">
-                        <a href="https://cocinandoenmovimiento.com" target="_blank" rel="noopener">Ver sitio del
+                        <a href="https://cocinandoenmovimiento.com/" target="_blank" rel="noopener">Ver sitio del
                             proyecto →</a>
                     </div>
                 </article>
@@ -362,24 +398,25 @@
             <h2>Stack Tecnológico</h2>
             <div class="stack-grid">
                 <div class="stack-box">
-                    <h3>Backend y APIs</h3>
-                    <p>PHP 8 (arquitectura modular), Java, Spring Boot, Spring Security, Spring Data JPA, WebSockets,
-                        API REST, OAuth 2.0, Mercado Pago.</p>
+                    <h3>Frontend y Gráficos 3D</h3>
+                    <p>React 19, TypeScript 5.8, Vite 6, Tailwind CSS v4, JavaScript ES6+, HTML5/CSS3, Three.js (WebGL),
+                        HTML5 Canvas 2D, Chart.js, Bootstrap 5, PWA (Service Workers).</p>
                 </div>
                 <div class="stack-box">
-                    <h3>Frontend y Gráficos</h3>
-                    <p>JavaScript ES6+, HTML5, CSS3, Bootstrap 5, Three.js (WebGL), HTML5 Canvas 2D, Chart.js, PWA
-                        (Service Workers).</p>
+                    <h3>Backend, APIs y Pruebas</h3>
+                    <p>PHP 8 modular (PDO / mysqli), Java, Spring Boot, Spring Security, Spring Data JPA, WebSockets,
+                        APIs REST, Mercado Pago (Bricks / Webhooks), Google OAuth 2.0, PHPMailer, pruebas unitarias
+                        (node:test).</p>
                 </div>
                 <div class="stack-box">
-                    <h3>Móvil y Datos</h3>
-                    <p>Kotlin, Android Studio, Jetpack Compose, MySQL (transacciones ACID), CockroachDB, Cloud
-                        Firestore, Firebase.</p>
+                    <h3>Móvil y Bases de Datos</h3>
+                    <p>Kotlin, Android Studio, Jetpack Compose, Gradle (Kotlin DSL), MySQL / MariaDB (InnoDB,
+                        transacciones ACID y bloqueo pesimista), CockroachDB distribuido, Cloud Firestore, Firebase.</p>
                 </div>
                 <div class="stack-box">
                     <h3>Seguridad e Infraestructura</h3>
-                    <p>Estándar OWASP (CSP, HSTS, CSRF, RBAC, Rate Limiting), Linux (Ubuntu), Windows Server, Apache
-                        (.htaccess), Git/GitHub.</p>
+                    <p>Endurecimiento OWASP (CSP, HSTS, CSRF, XSS, Formula Injection, RBAC, Rate Limiting), Apache
+                        (.htaccess, GZIP, caché), Linux (Ubuntu), Windows Server, Clonezilla, Git/GitHub, Hostinger.</p>
                 </div>
             </div>
         </section>
@@ -387,21 +424,29 @@
         <section id="trayectoria">
             <h2>Experiencia y Formación</h2>
             <div class="timeline-item">
-                <div class="timeline-meta">Marzo 2026 – Septiembre 2026 · CNSNS</div>
-                <h3>Soporte Técnico y Operaciones de TI (Servicio Social)</h3>
-                <p style="color: var(--muted);">
-                    Atención a incidencias críticas (incluida recuperación ante caída del servidor principal),
-                    despliegue masivo
-                    de imágenes de sistema con Clonezilla, configuración de clientes ligeros Wyse y apoyo en Windows
-                    Server y Linux.
+                <div class="timeline-meta">Junio 2026 – Noviembre 2026 · Freelance (Univer Milenium)</div>
+                <h3>Desarrollador Full-Stack — Arena Milenium</h3>
+                <p>
+                    Responsable integral del desarrollo y la arquitectura en Cloud Firestore para la plataforma de
+                    concursos universitarios en vivo, optimizando concurrencia, consistencia transaccional, seguridad y
+                    despliegue en Apache/Hostinger.
                 </p>
             </div>
             <div class="timeline-item">
-                <div class="timeline-meta">2023 – 2026 · Universidad Univer Milenium</div>
+                <div class="timeline-meta">Marzo 2026 – Septiembre 2026 · CNSNS (Servicio Social)</div>
+                <h3>Soporte Técnico y Operaciones de TI</h3>
+                <p>
+                    Mesa de ayuda y atención a incidencias críticas (incluida la caída del servidor principal),
+                    clonación de 20 equipos con Clonezilla (incluido redimensionamiento asimétrico de 500 GB a 250 GB en
+                    Windows 11), prueba de concepto en cliente ligero Wyse y apoyo en Windows Server y Linux.
+                </p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-meta">2023 – 2026 · Universidad Univer Milenium, Plantel Ecatepec</div>
                 <h3>Ingeniería en Sistemas Computacionales (Promedio 9.48/10)</h3>
-                <p style="color: var(--muted);">
-                    Egresado · Diplomado en Ciberseguridad y Ciberdefensa (150 horas) · Inglés B1 (lectura técnica y
-                    conversación funcional).
+                <p>
+                    Egresado · Diplomado en Ciberseguridad y Ciberdefensa (150 horas, promedio 10/10) · Certificaciones
+                    Santander Open Academy (Python y Copilot en Microsoft 365) · Inglés B1.
                 </p>
             </div>
         </section>
@@ -431,7 +476,7 @@
             navigator.clipboard.writeText("adanharem21@gmail.com").then(() => {
                 const btn = document.getElementById("copyEmail");
                 btn.textContent = "¡Correo copiado!";
-                setTimeout(() => {btn.textContent = "Copiar correo";}, 2000);
+                setTimeout(() => { btn.textContent = "Copiar correo"; }, 2000);
             });
         });
     </script>
