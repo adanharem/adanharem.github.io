@@ -2,482 +2,632 @@
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Adán Zenea | Desarrollador Full-Stack Junior</title>
-    <meta name="description"
-        content="Portafolio de Adán Harem Zenea Olguín — Desarrollador Full-Stack Junior (React, TypeScript, PHP, Java, Kotlin) y Soporte TI." />
+    <meta name="description" content="Portafolio de Adán Harem Zenea Olguín, desarrollador full-stack junior en el Estado de México. Aplicaciones web con React, TypeScript, PHP, Java y Spring Boot.">
+    <link rel="canonical" href="https://adanharem.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:url" content="https://adanharem.github.io/">
+    <meta property="og:title" content="Adán Zenea, desarrollador full-stack junior">
+    <meta property="og:description" content="Aplicaciones web en tiempo real y en 3D. Mira los proyectos y su código.">
+    <meta property="og:image" content="https://adanharem.github.io/img/vista-previa.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Adán Zenea, desarrollador full-stack junior, junto a tres de sus aplicaciones en el celular">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="fuentes/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
     <style>
+        @font-face {
+            font-family: "Bricolage Grotesque";
+            src: url("fuentes/bricolage-grotesque.woff2") format("woff2");
+            font-weight: 200 800;
+            font-display: swap;
+        }
+
         :root {
-            --bg: #0b0f19;
-            --surface: #121826;
-            --border: #1f2937;
-            --text: #f3f4f6;
-            --muted: #9ca3af;
-            --accent: #38bdf8;
-            --accent-hover: #0ea5e9;
-            --tag-bg: #1e293b;
+            --fondo: #f5f6fa;
+            --panel: #e7eaf5;
+            --texto: #151827;
+            --suave: #4d5368;
+            --linea: #cfd4e4;
+            --acento: #2438c9;
+            --sobre-acento: #ffffff;
+            --marco: #151827;
+            --titulos: "Bricolage Grotesque", system-ui, sans-serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --fondo: #10121c;
+                --panel: #1a1e2e;
+                --texto: #eceef7;
+                --suave: #a9b0c6;
+                --linea: #2d3348;
+                --acento: #a3b0ff;
+                --sobre-acento: #10121c;
+                --marco: #343b54;
+            }
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
-            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
+            font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
         }
 
-        .container {
-            max-width: 1040px;
-            margin: 0 auto;
-            padding: 0 1.25rem;
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
         }
 
-        header {
-            padding: 4.5rem 0 3.5rem;
-            border-bottom: 1px solid var(--border);
+        a {
+            color: var(--acento);
+            text-underline-offset: 0.2em;
         }
 
-        .badge {
-            display: inline-block;
-            font-size: 0.85rem;
-            color: var(--accent);
-            background: rgba(56, 189, 248, 0.12);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            padding: 0.25rem 0.75rem;
-            border-radius: 999px;
-            margin-bottom: 1rem;
+        :focus-visible {
+            outline: 3px solid var(--acento);
+            outline-offset: 3px;
+            border-radius: 4px;
         }
 
-        h1 {
-            font-size: clamp(2rem, 4vw, 3rem);
-            line-height: 1.15;
-            margin-bottom: 0.75rem;
+        h1,
+        h2,
+        h3 {
+            font-family: var(--titulos);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            text-wrap: balance;
         }
 
-        .subtitle {
-            font-size: 1.1rem;
-            color: var(--muted);
-            max-width: 740px;
-            margin-bottom: 1.75rem;
+        .ancho {
+            width: min(1120px, 100% - 2.5rem);
+            margin-inline: auto;
         }
 
-        .actions {
+        .saltar {
+            position: absolute;
+            left: -999px;
+        }
+
+        .saltar:focus {
+            left: 1rem;
+            top: 1rem;
+            z-index: 1;
+            padding: 0.5rem 1rem;
+            background: var(--fondo);
+        }
+
+        /* Navegación */
+        .barra {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-
-        .btn {
-            display: inline-flex;
             align-items: center;
-            gap: 0.4rem;
-            padding: 0.65rem 1.15rem;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            text-decoration: none;
-            cursor: pointer;
-            border: 1px solid var(--border);
-            background: var(--surface);
-            color: var(--text);
-            transition: border-color 0.2s, background 0.2s;
-        }
-
-        .btn:hover {
-            border-color: var(--accent);
-        }
-
-        .btn-primary {
-            background: var(--accent);
-            color: #0b0f19;
-            border-color: var(--accent);
-        }
-
-        .btn-primary:hover {
-            background: var(--accent-hover);
-            border-color: var(--accent-hover);
-        }
-
-        section {
-            padding: 3.5rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        h2 {
-            font-size: 1.65rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
             justify-content: space-between;
-            gap: 1rem;
-            transition: border-color 0.2s, transform 0.2s;
+            gap: 0.25rem 1.5rem;
+            padding-block: 1.25rem;
         }
 
-        .card:hover {
-            border-color: rgba(56, 189, 248, 0.45);
-            transform: translateY(-2px);
-        }
-
-        .card-type {
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        .card h3 {
-            font-size: 1.2rem;
-            margin: 0.25rem 0 0.5rem;
-        }
-
-        .card p {
-            color: var(--muted);
-            font-size: 0.94rem;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-top: 0.85rem;
-        }
-
-        .tag {
-            font-size: 0.78rem;
-            background: var(--tag-bg);
-            color: #cbd5e1;
-            padding: 0.2rem 0.6rem;
-            border-radius: 6px;
-        }
-
-        .card-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.9rem;
-            padding-top: 0.75rem;
-            border-top: 1px solid var(--border);
-        }
-
-        .card-links a {
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--accent);
+        .barra a {
+            display: inline-block;
+            padding-block: 0.4rem;
+            color: var(--texto);
             text-decoration: none;
         }
 
-        .card-links a:hover {
+        .barra a:hover {
             text-decoration: underline;
         }
 
-        .stack-grid {
+        .barra .marca {
+            font: 700 1.2rem var(--titulos);
+        }
+
+        .barra nav {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        /* Portada */
+        .portada {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: 1fr 1.08fr;
+            align-items: center;
+            gap: 3.5rem;
+            padding-block: 2.5rem 5rem;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5.2vw, 4.1rem);
+            font-weight: 750;
+        }
+
+        .entrada {
+            margin-top: 1.5rem;
+            max-width: 34rem;
+            font-size: 1.2rem;
+            color: var(--suave);
+        }
+
+        .botones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 2rem;
+        }
+
+        .boton {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2.9rem;
+            padding: 0.5rem 1.2rem;
+            border: 1.5px solid var(--acento);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--acento);
+            font: 600 1rem/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .boton:hover {
+            background: var(--panel);
+        }
+
+        .boton.lleno {
+            background: var(--acento);
+            color: var(--sobre-acento);
+        }
+
+        .boton.lleno:hover {
+            filter: brightness(1.12);
+        }
+
+        .celulares {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
             gap: 1rem;
         }
 
-        .stack-box {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.15rem;
+        .celulares a {
+            display: block;
+            overflow: hidden;
+            border: 5px solid var(--marco);
+            border-radius: 22px;
+            transition: transform 0.25s ease;
         }
 
-        .stack-box h3 {
-            font-size: 1rem;
-            color: var(--accent);
-            margin-bottom: 0.5rem;
+        .celulares a:nth-child(1) {
+            margin-top: 3.5rem;
+            margin-bottom: 0;
         }
 
-        .stack-box p {
-            font-size: 0.9rem;
-            color: var(--muted);
+        .celulares a:nth-child(2) {
+            margin-bottom: 3.5rem;
         }
 
-        .timeline-item {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.25rem;
-            margin-bottom: 1rem;
+        .celulares a:nth-child(3) {
+            margin-top: 1.75rem;
+            margin-bottom: 1.75rem;
         }
 
-        .timeline-meta {
-            font-size: 0.85rem;
-            color: var(--accent);
-            margin-bottom: 0.35rem;
+        .celulares a:hover {
+            transform: translateY(-6px);
         }
 
-        .timeline-item p {
-            color: var(--muted);
-            font-size: 0.94rem;
-            margin-top: 0.35rem;
+        /* Secciones */
+        section {
+            padding-block: 4.5rem;
+            border-top: 1px solid var(--linea);
+        }
+
+        h2 {
+            font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+            font-weight: 700;
+        }
+
+        .proyecto {
+            display: grid;
+            grid-template-columns: 7fr 5fr;
+            align-items: center;
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        h2 + .proyecto {
+            margin-top: 2.5rem;
+        }
+
+        .proyecto:nth-of-type(even) .captura {
+            order: 2;
+        }
+
+        .proyecto:nth-of-type(even) {
+            grid-template-columns: 5fr 7fr;
+        }
+
+        .captura {
+            display: block;
+            overflow: hidden;
+            border: 1px solid var(--linea);
+            border-radius: 12px;
+        }
+
+        .proyecto h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        .proyecto p {
+            margin-top: 0.75rem;
+        }
+
+        .proyecto ul {
+            margin-top: 0.9rem;
+            padding-left: 1.15rem;
+            color: var(--suave);
+        }
+
+        .proyecto li + li {
+            margin-top: 0.4rem;
+        }
+
+        .proyecto .tecnologias {
+            margin-top: 1.1rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .enlaces {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem 1.5rem;
+            font-weight: 600;
+        }
+
+        .enlaces a {
+            padding-block: 0.4rem;
+        }
+
+        .otro {
+            margin-top: 4rem;
+            padding: 2rem;
+            border-radius: 12px;
+            background: var(--panel);
+        }
+
+        .otro h3 {
+            font-size: 1.4rem;
+        }
+
+        .otro p {
+            max-width: 46rem;
+            margin-top: 0.6rem;
+        }
+
+        dl {
+            margin-top: 2rem;
+        }
+
+        dl > div {
+            display: grid;
+            grid-template-columns: 15rem 1fr;
+            gap: 0.35rem 2rem;
+            padding-block: 1.25rem;
+            border-top: 1px solid var(--linea);
+        }
+
+        dl > div:first-child {
+            padding-top: 0;
+            border-top: 0;
+        }
+
+        dt {
+            font: 650 1.1rem/1.45 var(--titulos);
+        }
+
+        dt span {
+            display: block;
+            font: 400 0.95rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            color: var(--suave);
+        }
+
+        dd {
+            max-width: 44rem;
+        }
+
+        dd h3 {
+            margin-bottom: 0.4rem;
+            font-size: 1.2rem;
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+        }
+
+        dd p {
+            color: var(--suave);
+        }
+
+        .contacto p {
+            max-width: 36rem;
+            margin-top: 1rem;
+            color: var(--suave);
         }
 
         footer {
-            padding: 2.5rem 0;
-            text-align: center;
-            color: var(--muted);
-            font-size: 0.9rem;
+            padding-block: 1.75rem;
+            border-top: 1px solid var(--linea);
+            font-size: 0.95rem;
+            color: var(--suave);
+        }
+
+        @media (max-width: 860px) {
+            .portada {
+                grid-template-columns: 1fr;
+                gap: 2.75rem;
+                padding-block: 1.5rem 3.5rem;
+            }
+
+            .celulares {
+                max-width: 30rem;
+                gap: 0.6rem;
+            }
+
+            .celulares a {
+                border-width: 3px;
+                border-radius: 14px;
+            }
+
+            section {
+                padding-block: 3.25rem;
+            }
+
+            .proyecto,
+            .proyecto:nth-of-type(even) {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+
+            .proyecto:nth-of-type(even) .captura {
+                order: 0;
+            }
+
+            .otro {
+                padding: 1.4rem;
+            }
+
+            dl > div {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .celulares a {
+                transition: none;
+            }
+        }
+
+        @media print {
+            .celulares,
+            .barra nav {
+                display: none;
+            }
         }
     </style>
 </head>
 
 <body>
+    <a class="saltar" href="#contenido">Ir al contenido</a>
 
-    <header>
-        <div class="container">
-            <span class="badge">Disponible para roles Junior · Full-Stack / Web / Móvil</span>
-            <h1>Adán Harem Zenea Olguín</h1>
-            <p class="subtitle">
-                Egresado de Ingeniería en Sistemas Computacionales. Construyo aplicaciones web Full-Stack en producción
-                (React, TypeScript, PHP 8, Java/Spring Boot), experiencias 3D con Three.js, apps Android en Kotlin y
-                arquitecturas endurecidas bajo estándares OWASP.
-            </p>
-            <div class="actions">
-                <a class="btn btn-primary" href="#proyectos">Ver Proyectos</a>
-                <a class="btn" href="CV_Adan_Zenea_Desarrollador_FullStack_Jr.pdf" target="_blank"
-                    rel="noopener">Descargar CV (PDF)</a>
-                <a class="btn" href="https://github.com/adanharem" target="_blank" rel="noopener">GitHub</a>
-                <a class="btn" href="https://linkedin.com/in/adan-zenea" target="_blank" rel="noopener">LinkedIn</a>
-            </div>
-        </div>
+    <header class="ancho barra">
+        <a class="marca" href="./">Adán Zenea</a>
+        <nav aria-label="Secciones">
+            <a href="#proyectos">Proyectos</a>
+            <a href="#trayectoria">Trayectoria</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
     </header>
 
-    <main class="container">
+    <main id="contenido" class="ancho">
+
+        <div class="portada">
+            <div>
+                <h1>Hago aplicaciones web en tiempo real y en 3D</h1>
+                <p class="entrada">
+                    Soy Adán Harem Zenea Olguín, desarrollador full-stack junior y egresado de Ingeniería en Sistemas
+                    Computacionales. Trabajo con React, TypeScript, PHP y Java, y busco mi primer puesto en un equipo
+                    de desarrollo.
+                </p>
+                <div class="botones">
+                    <a class="boton lleno" href="#proyectos">Ver proyectos</a>
+                    <a class="boton" href="CV_Adan_Zenea_Desarrollador_FullStack_Jr.pdf">Ver CV (PDF)</a>
+                    <a class="boton" href="https://github.com/adanharem">GitHub</a>
+                </div>
+            </div>
+            <div class="celulares">
+                <a href="#stylecraft"><img src="img/stylecraft-movil.webp" width="480" height="1039" alt="StyleCraft en el celular: playera en 3D con un cráneo de dinosaurio"></a>
+                <a href="#dulce-hogar"><img src="img/dulce-hogar-movil.webp" width="480" height="1039" alt="Dulce Hogar en el celular: casita de jengibre en 3D"></a>
+                <a href="#arena-milenium"><img src="img/arena-milenium-movil.webp" width="480" height="1039" alt="Arena Milenium en el celular: pregunta con cuatro opciones"></a>
+            </div>
+        </div>
 
         <section id="proyectos">
-            <h2>Proyectos Destacados</h2>
-            <div class="grid">
+            <h2>Proyectos</h2>
 
-                <article class="card">
-                    <div>
-                        <span class="card-type">App Web 3D Colaborativa · Tiempo Real</span>
-                        <h3>Dulce Hogar — Escena 3D Multijugador</h3>
-                        <p>
-                            Aplicación web 3D interactiva para dos usuarios en tiempo real (móvil y escritorio) con
-                            generación procedural de mallas/texturas, gizmo táctil, InstancedMesh y gestión de VRAM.
-                            Sincronización optimista con polling versionado sin WebSockets y backend REST con
-                            transacciones y bloqueo pesimista (<code>SELECT ... FOR UPDATE</code>), middleware en Vite y
-                            pruebas unitarias.
-                        </p>
-                        <div class="tags">
-                            <span class="tag">React 19</span>
-                            <span class="tag">TypeScript</span>
-                            <span class="tag">Three.js / WebGL</span>
-                            <span class="tag">Tailwind v4</span>
-                            <span class="tag">PHP 8 / PDO</span>
-                            <span class="tag">MySQL InnoDB</span>
-                            <span class="tag">node:test</span>
-                        </div>
-                    </div>
-                    <div class="card-links">
-                        <a href="https://dulcehogar.stylecraft.website/" target="_blank" rel="noopener">Ver demo en vivo
-                            →</a>
-                    </div>
-                </article>
+            <article class="proyecto" id="dulce-hogar">
+                <a class="captura" href="https://dulcehogar.stylecraft.website/"><img src="img/dulce-hogar.webp" width="1200" height="750" loading="lazy" alt="Dos jugadores decoran la misma casita de jengibre en 3D"></a>
+                <div>
+                    <h3>Dulce Hogar</h3>
+                    <p>Juego 3D en el que dos personas construyen y decoran la misma casita, cada una desde su celular o computadora.</p>
+                    <ul>
+                        <li>Se sincroniza sin WebSockets, porque el hosting no los permite: cada jugador consulta la versión de la sala cada 850 ms.</li>
+                        <li>El servidor aplica cada cambio en una transacción con bloqueo, para que ninguno se pierda.</li>
+                        <li>La casa, los adornos y las texturas se generan por código.</li>
+                    </ul>
+                    <p class="tecnologias">React, TypeScript, Three.js, Tailwind CSS, PHP y MySQL</p>
+                    <p class="enlaces"><a href="https://dulcehogar.stylecraft.website/">Probar Dulce Hogar</a> <a href="https://github.com/adanharem/dulce-hogar">Ver código</a></p>
+                </div>
+            </article>
 
-                <article class="card">
-                    <div>
-                        <span class="card-type">E-Commerce 3D · PWA en Producción</span>
-                        <h3>StyleCraft — Estudio de Personalización 3D</h3>
-                        <p>
-                            Tienda personalizable y PWA con visor 3D 360° (DecalGeometry y Raycasting sobre modelos
-                            .glb con respaldo en editor 2D), pagos con Mercado Pago Checkout Bricks, verificación
-                            servidor-a-servidor, webhooks idempotentes HMAC SHA-256 e inventario atómico ACID. Panel
-                            administrativo con exportación DTF HD, gráficas, protección contra Formula Injection y
-                            hardening OWASP.
-                        </p>
-                        <div class="tags">
-                            <span class="tag">PHP 8</span>
-                            <span class="tag">MySQL</span>
-                            <span class="tag">Three.js / WebGL</span>
-                            <span class="tag">Mercado Pago API</span>
-                            <span class="tag">OWASP</span>
-                            <span class="tag">PWA</span>
-                        </div>
-                    </div>
-                    <div class="card-links">
-                        <a href="https://stylecraft.website/" target="_blank" rel="noopener">Ver demo en vivo →</a>
-                    </div>
-                </article>
+            <article class="proyecto" id="stylecraft">
+                <a class="captura" href="https://stylecraft.website/"><img src="img/stylecraft.webp" width="1200" height="750" loading="lazy" alt="Editor de StyleCraft con la playera en 3D"></a>
+                <div>
+                    <h3>StyleCraft</h3>
+                    <p>Tienda de playeras personalizadas. El cliente diseña la suya, la gira en 3D y paga con Mercado Pago; el negocio lleva producción, inventario y finanzas.</p>
+                    <ul>
+                        <li>El servidor confirma cada pago con Mercado Pago antes de crear el pedido.</li>
+                        <li>Si el aviso de un pago llega dos veces, no se duplica el pedido ni se descuenta inventario de más.</li>
+                        <li>Incluye protección CSRF, Content Security Policy y límite de intentos por IP.</li>
+                    </ul>
+                    <p class="tecnologias">PHP, MySQL, Three.js, Mercado Pago y PWA</p>
+                    <p class="enlaces"><a href="https://stylecraft.website/">Probar StyleCraft</a> <a href="https://github.com/adanharem/stylecraft">Ver código</a></p>
+                </div>
+            </article>
 
-                <article class="card">
-                    <div>
-                        <span class="card-type">Freelance · SPA Tiempo Real</span>
-                        <h3>Arena Milenium — Concursos en Vivo</h3>
-                        <p>
-                            Plataforma de concursos presenciales para Univer Milenium con 3 roles sincronizados
-                            (Presentador, Proyector y Jugadores móviles), dimensionada para más de 100 conexiones.
-                            Consistencia en Cloud Firestore (<code>runTransaction</code>, <code>WriteBatch</code>,
-                            <code>serverTimestamp</code>), reenvío automático ante desconexiones, QR locales en Base64,
-                            exportación CSV/JSON protegida contra Formula Injection y optimización en Apache (.htaccess).
-                        </p>
-                        <div class="tags">
-                            <span class="tag">JavaScript ES6+</span>
-                            <span class="tag">Cloud Firestore</span>
-                            <span class="tag">Web APIs</span>
-                            <span class="tag">Apache / GZIP</span>
-                            <span class="tag">Accesibilidad (a11y)</span>
-                        </div>
-                    </div>
-                    <div class="card-links">
-                        <a href="https://arenamilenium.stylecraft.website/" target="_blank" rel="noopener">Ver demo en
-                            vivo →</a>
-                    </div>
-                </article>
+            <article class="proyecto" id="arena-milenium">
+                <a class="captura" href="https://arenamilenium.stylecraft.website/"><img src="img/arena-milenium.webp" width="1200" height="750" loading="lazy" alt="Tablero proyectado de Arena Milenium con podio y posiciones"></a>
+                <div>
+                    <h3>Arena Milenium</h3>
+                    <p>Concursos de preguntas en vivo, hechos como freelance para Univer Milenium. Una persona presenta, el tablero se proyecta y el público responde desde su celular.</p>
+                    <ul>
+                        <li>Los jugadores entran con un código o QR, sin crear cuenta.</li>
+                        <li>Si falla la señal, las respuestas se reenvían hasta que la base las confirma.</li>
+                        <li>Las reglas de seguridad de Firestore tienen pruebas automatizadas.</li>
+                    </ul>
+                    <p class="tecnologias">JavaScript, Cloud Firestore y Firebase Authentication</p>
+                    <p class="enlaces"><a href="https://arenamilenium.stylecraft.website/">Ver Arena Milenium</a></p>
+                </div>
+            </article>
 
-                <article class="card">
-                    <div>
-                        <span class="card-type">Backend Empresarial · Tiempo Real</span>
-                        <h3>Plataforma de Gestión y POS para Restaurante</h3>
-                        <p>
-                            Sistema con arquitectura orientada al dominio, recálculo autoritativo de importes en
-                            servidor y Live Dashboard con Spring WebSockets (STOMP/SockJS). Seguridad RBAC con Spring
-                            Security (<code>@PreAuthorize</code>), DTOs para protección de datos, clúster CockroachDB de
-                            4 nodos en Ubuntu (consenso Raft) y app móvil de reservas sincronizada.
-                        </p>
-                        <div class="tags">
-                            <span class="tag">Java</span>
-                            <span class="tag">Spring Boot</span>
-                            <span class="tag">Spring Security</span>
-                            <span class="tag">WebSockets</span>
-                            <span class="tag">CockroachDB</span>
-                        </div>
-                    </div>
-                    <div class="card-links">
-                        <a href="https://github.com/adanharem/restaurante-sabor" target="_blank" rel="noopener">Ver código en GitHub →</a>
-                    </div>
-                </article>
+            <article class="proyecto" id="restaurante-sabor">
+                <a class="captura" href="https://github.com/adanharem/restaurante-sabor"><img src="img/restaurante-sabor.webp" width="1200" height="750" loading="lazy" alt="Tablero de cocina con pedidos pendientes, en preparación y listos"></a>
+                <div>
+                    <h3>Restaurante Sabor</h3>
+                    <p>Sistema para un restaurante: menú en línea, reserva de mesas, punto de venta y un tablero de cocina que se actualiza al instante en todas las pantallas.</p>
+                    <ul>
+                        <li>Cinco roles con permisos distintos, de administrador a cliente.</li>
+                        <li>63 pruebas automatizadas que corren en GitHub Actions, 21 de ellas en un navegador real.</li>
+                        <li>Base de datos distribuida en un clúster de 4 nodos y una app móvil para reservar mesas.</li>
+                    </ul>
+                    <p class="tecnologias">Java, Spring Boot, Spring Security, WebSocket y CockroachDB</p>
+                    <p class="enlaces"><a href="https://github.com/adanharem/restaurante-sabor">Ver código</a></p>
+                </div>
+            </article>
 
-                <article class="card">
-                    <div>
-                        <span class="card-type">Aplicación Móvil · Cliente Real</span>
-                        <h3>Cocinando en Movimiento (Android)</h3>
-                        <p>
-                            App nativa en Android para negocio de catering con catálogo de servicios y flujo de pedido
-                            por ocasión, asistentes y paquetes sugeridos, más aplicación administrativa conectada en
-                            tiempo real para centralizar pedidos y reducir fricción telefónica.
-                        </p>
-                        <div class="tags">
-                            <span class="tag">Kotlin</span>
-                            <span class="tag">Jetpack Compose</span>
-                            <span class="tag">Gradle Kotlin DSL</span>
-                            <span class="tag">Firebase</span>
-                        </div>
-                    </div>
-                    <div class="card-links">
-                        <a href="https://cocinandoenmovimiento.com/" target="_blank" rel="noopener">Ver sitio del
-                            proyecto →</a>
-                    </div>
-                </article>
-
+            <div class="otro">
+                <h3>Cocinando en Movimiento</h3>
+                <p>App Android para un negocio de catering: el cliente elige ocasión, asistentes y paquete, y el negocio recibe los pedidos en una segunda app de administración. Hecha con Kotlin, Jetpack Compose y Firebase.</p>
+                <p class="enlaces"><a href="https://cocinandoenmovimiento.com/">Ver el sitio del negocio</a></p>
             </div>
         </section>
 
-        <section id="stack">
-            <h2>Stack Tecnológico</h2>
-            <div class="stack-grid">
-                <div class="stack-box">
-                    <h3>Frontend y Gráficos 3D</h3>
-                    <p>React 19, TypeScript 5.8, Vite 6, Tailwind CSS v4, JavaScript ES6+, HTML5/CSS3, Three.js (WebGL),
-                        HTML5 Canvas 2D, Chart.js, Bootstrap 5, PWA (Service Workers).</p>
+        <section id="tecnologias">
+            <h2>Tecnologías</h2>
+            <dl>
+                <div>
+                    <dt>Frontend</dt>
+                    <dd>JavaScript, TypeScript, React, Vite, Tailwind CSS, Bootstrap, Three.js (WebGL), Canvas, Chart.js y PWA</dd>
                 </div>
-                <div class="stack-box">
-                    <h3>Backend, APIs y Pruebas</h3>
-                    <p>PHP 8 modular (PDO / mysqli), Java, Spring Boot, Spring Security, Spring Data JPA, WebSockets,
-                        APIs REST, Mercado Pago (Bricks / Webhooks), Google OAuth 2.0, PHPMailer, pruebas unitarias
-                        (node:test).</p>
+                <div>
+                    <dt>Backend</dt>
+                    <dd>PHP, Java, Spring Boot, Spring Security, Spring Data JPA, WebSocket, API REST, Mercado Pago y Google OAuth</dd>
                 </div>
-                <div class="stack-box">
-                    <h3>Móvil y Bases de Datos</h3>
-                    <p>Kotlin, Android Studio, Jetpack Compose, Gradle (Kotlin DSL), MySQL / MariaDB (InnoDB,
-                        transacciones ACID y bloqueo pesimista), CockroachDB distribuido, Cloud Firestore, Firebase.</p>
+                <div>
+                    <dt>Datos</dt>
+                    <dd>MySQL, MariaDB, CockroachDB, Cloud Firestore y Firebase</dd>
                 </div>
-                <div class="stack-box">
-                    <h3>Seguridad e Infraestructura</h3>
-                    <p>Endurecimiento OWASP (CSP, HSTS, CSRF, XSS, Formula Injection, RBAC, Rate Limiting), Apache
-                        (.htaccess, GZIP, caché), Linux (Ubuntu), Windows Server, Clonezilla, Git/GitHub, Hostinger.</p>
+                <div>
+                    <dt>Móvil</dt>
+                    <dd>Kotlin, Jetpack Compose, Android Studio y Gradle</dd>
                 </div>
-            </div>
+                <div>
+                    <dt>Pruebas y seguridad</dt>
+                    <dd>JUnit, Selenium, node:test, GitHub Actions y prácticas de OWASP (CSRF, XSS, CSP, control por roles)</dd>
+                </div>
+                <div>
+                    <dt>Sistemas</dt>
+                    <dd>Git, Linux (Ubuntu), Windows Server, Apache, Hostinger y Clonezilla</dd>
+                </div>
+            </dl>
         </section>
 
         <section id="trayectoria">
-            <h2>Experiencia y Formación</h2>
-            <div class="timeline-item">
-                <div class="timeline-meta">Junio 2026 – Noviembre 2026 · Freelance (Univer Milenium)</div>
-                <h3>Desarrollador Full-Stack — Arena Milenium</h3>
-                <p>
-                    Responsable integral del desarrollo y la arquitectura en Cloud Firestore para la plataforma de
-                    concursos universitarios en vivo, optimizando concurrencia, consistencia transaccional, seguridad y
-                    despliegue en Apache/Hostinger.
-                </p>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-meta">Marzo 2026 – Septiembre 2026 · CNSNS (Servicio Social)</div>
-                <h3>Soporte Técnico y Operaciones de TI</h3>
-                <p>
-                    Mesa de ayuda y atención a incidencias críticas (incluida la caída del servidor principal),
-                    clonación de 20 equipos con Clonezilla (incluido redimensionamiento asimétrico de 500 GB a 250 GB en
-                    Windows 11), prueba de concepto en cliente ligero Wyse y apoyo en Windows Server y Linux.
-                </p>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-meta">2023 – 2026 · Universidad Univer Milenium, Plantel Ecatepec</div>
-                <h3>Ingeniería en Sistemas Computacionales (Promedio 9.48/10)</h3>
-                <p>
-                    Egresado · Diplomado en Ciberseguridad y Ciberdefensa (150 horas, promedio 10/10) · Certificaciones
-                    Santander Open Academy (Python y Copilot en Microsoft 365) · Inglés B1.
-                </p>
-            </div>
+            <h2>Trayectoria</h2>
+            <dl>
+                <div>
+                    <dt>Jun – nov 2026 <span>Freelance</span></dt>
+                    <dd>
+                        <h3>Desarrollador full-stack, Univer Milenium</h3>
+                        <p>Diseñé, desarrollé y publiqué Arena Milenium, la plataforma de concursos en vivo de la universidad.</p>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Mar – sep 2026 <span>Servicio social</span></dt>
+                    <dd>
+                        <h3>Soporte técnico y operaciones de TI, CNSNS</h3>
+                        <p>Atendí la mesa de ayuda, incluida una caída del servidor principal. Cloné 20 equipos con Clonezilla y apoyé en servidores Windows y Linux.</p>
+                    </dd>
+                </div>
+                <div>
+                    <dt>2023 – 2026 <span>Univer Milenium, Ecatepec</span></dt>
+                    <dd>
+                        <h3>Ingeniería en Sistemas Computacionales</h3>
+                        <p>Egresado con promedio de 9.48/10.</p>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Otros estudios</dt>
+                    <dd>
+                        <p>Diplomado en Ciberseguridad y Ciberdefensa, 150 horas, promedio 10/10. Cursos de Python y de Copilot en Microsoft 365 en Santander Open Academy. Inglés B1.</p>
+                    </dd>
+                </div>
+            </dl>
         </section>
 
-        <section id="contacto" style="border-bottom: none;">
+        <section id="contacto" class="contacto">
             <h2>Contacto</h2>
-            <p class="subtitle" style="margin-bottom: 1.25rem;">
-                ¿Buscas un desarrollador Full-Stack Junior para tu equipo? Escríbeme directamente.
-            </p>
-            <div class="actions">
-                <a class="btn btn-primary" href="mailto:adanharem21@gmail.com">adanharem21@gmail.com</a>
-                <button class="btn" id="copyEmail" type="button">Copiar correo</button>
-                <a class="btn" href="https://linkedin.com/in/adan-zenea" target="_blank" rel="noopener">LinkedIn</a>
+            <p>¿Buscas un desarrollador junior para tu equipo? Escríbeme y platicamos.</p>
+            <div class="botones">
+                <a class="boton lleno" href="mailto:adanharem21@gmail.com">adanharem21@gmail.com</a>
+                <button class="boton" id="copiar" type="button" aria-live="polite">Copiar correo</button>
+                <a class="boton" href="https://linkedin.com/in/adan-zenea">LinkedIn</a>
             </div>
         </section>
 
     </main>
 
     <footer>
-        <div class="container">
-            © 2026 Adán Harem Zenea Olguín · Ecatepec de Morelos, Estado de México
-        </div>
+        <div class="ancho">© 2026 Adán Harem Zenea Olguín · Estado de México</div>
     </footer>
 
     <script>
-        document.getElementById("copyEmail").addEventListener("click", () => {
-            navigator.clipboard.writeText("adanharem21@gmail.com").then(() => {
-                const btn = document.getElementById("copyEmail");
-                btn.textContent = "¡Correo copiado!";
-                setTimeout(() => { btn.textContent = "Copiar correo"; }, 2000);
-            });
+        const copiar = document.getElementById("copiar");
+        copiar.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText("adanharem21@gmail.com");
+                copiar.textContent = "Correo copiado";
+            } catch {
+                copiar.textContent = "No se pudo copiar";
+            }
+            setTimeout(() => { copiar.textContent = "Copiar correo"; }, 2000);
         });
     </script>
 </body>
