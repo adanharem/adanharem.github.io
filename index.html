@@ -204,7 +204,7 @@
             gap: 1rem;
         }
 
-        .celulares a {
+        .celulares > * {
             display: block;
             overflow: hidden;
             border: 5px solid var(--marco);
@@ -212,16 +212,16 @@
             transition: transform 0.25s ease;
         }
 
-        .celulares a:nth-child(1) {
+        .celulares > :nth-child(1) {
             margin-top: 3.5rem;
             margin-bottom: 0;
         }
 
-        .celulares a:nth-child(2) {
+        .celulares > :nth-child(2) {
             margin-bottom: 3.5rem;
         }
 
-        .celulares a:nth-child(3) {
+        .celulares > :nth-child(3) {
             margin-top: 1.75rem;
             margin-bottom: 1.75rem;
         }
@@ -304,22 +304,6 @@
             padding-block: 0.4rem;
         }
 
-        .otro {
-            margin-top: 4rem;
-            padding: 2rem;
-            border-radius: 12px;
-            background: var(--panel);
-        }
-
-        .otro h3 {
-            font-size: 1.4rem;
-        }
-
-        .otro p {
-            max-width: 46rem;
-            margin-top: 0.6rem;
-        }
-
         dl {
             margin-top: 2rem;
         }
@@ -387,7 +371,7 @@
                 gap: 0.6rem;
             }
 
-            .celulares a {
+            .celulares > * {
                 border-width: 3px;
                 border-radius: 14px;
             }
@@ -406,10 +390,6 @@
                 order: 0;
             }
 
-            .otro {
-                padding: 1.4rem;
-            }
-
             dl > div {
                 grid-template-columns: 1fr;
             }
@@ -420,7 +400,7 @@
                 scroll-behavior: auto;
             }
 
-            .celulares a {
+            .celulares > * {
                 transition: none;
             }
         }
@@ -532,11 +512,24 @@
                 </div>
             </article>
 
-            <div class="otro">
-                <h3>Cocinando en Movimiento</h3>
-                <p>App Android para un negocio de catering: el cliente elige ocasión, asistentes y paquete, y el negocio recibe los pedidos en una segunda app de administración. Hecha con Kotlin, Jetpack Compose y Firebase.</p>
-                <p class="enlaces"><a href="https://cocinandoenmovimiento.com/">Ver el sitio del negocio</a></p>
-            </div>
+            <article class="proyecto" id="cocinando-en-movimiento">
+                <div class="celulares">
+                    <div><img src="img/cocinando-catalogo.webp" width="480" height="957" loading="lazy" alt="Catálogo de servicios de catering con fotos y precios por persona"></div>
+                    <div><img src="img/cocinando-planificador.webp" width="480" height="957" loading="lazy" alt="Comparador de paquetes con el total estimado para 50 personas"></div>
+                    <div><img src="img/cocinando-panel.webp" width="480" height="957" loading="lazy" alt="Panel del negocio con solicitudes y métricas de ejemplo"></div>
+                </div>
+                <div>
+                    <h3>Cocinando en Movimiento</h3>
+                    <p>Dos apps Android para un negocio de catering, hechas en equipo: los clientes arman su evento y piden una cotización, y el negocio la recibe en su panel. Trabajé sobre todo en la app de clientes.</p>
+                    <ul>
+                        <li>Hice el comparador que propone tres paquetes según invitados, tipo de evento y presupuesto.</li>
+                        <li>Agregué el seguimiento de cotizaciones y mejoré el PDF que recibe el cliente.</li>
+                        <li>La app de clientes tiene 104 pruebas automatizadas.</li>
+                    </ul>
+                    <p class="tecnologias">Kotlin, Jetpack Compose, Material 3 y Firebase</p>
+                    <p class="enlaces"><a href="https://cocinandoenmovimiento.com/">Ver el sitio del negocio</a></p>
+                </div>
+            </article>
         </section>
 
         <section id="tecnologias">
