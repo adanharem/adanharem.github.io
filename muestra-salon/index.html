@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salón Mirasol, página de muestra</title>
+<meta name="description" content="Página de muestra para un salón de fiestas: paquetes, fechas disponibles y cotización al instante.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adanharem.github.io/muestra-salon/">
+<meta property="og:title" content="Salón Mirasol, página de muestra">
+<meta property="og:description" content="Elige fecha, invitados y paquete, y conoce el precio al momento.">
+<meta property="og:image" content="https://adanharem.github.io/muestra-salon/img/vista-previa.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236b0f3a'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffc629'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Yeseva;src:url(fuentes/yeseva-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(fuentes/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--sol:#ffc629;--vino:#6b0f3a;--vino2:#4d0828;--tinta:#2a0a18;--rosa:#fbe6ec;--gris:#6d5560;--linea:#e6cfd7}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{background:#fff;color:var(--tinta);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3{font-family:Yeseva,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.3rem,5.2vw,4rem)}
+h2{font-size:clamp(1.9rem,3.6vw,2.8rem)}
+h3{font-size:1.55rem}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1c5fd4;outline-offset:3px}
+.banda{padding:clamp(48px,7vw,92px) max(5vw,18px)}
+.banda>*{max-width:1200px;margin-inline:auto}
+.aviso{background:var(--tinta);color:#fff;font-size:.9rem;text-align:center;padding:9px 18px}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border:0;border-radius:10px;background:var(--vino);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.boton:hover{background:var(--vino2)}
+.boton.claro{background:none;color:var(--vino);box-shadow:inset 0 0 0 2px var(--vino)}
+.boton.claro:hover{background:var(--rosa)}
+
+.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:var(--sol);min-height:min(680px,86vh)}
+.portada .texto{display:flex;flex-direction:column;padding:26px max(5vw,18px) 48px}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin-bottom:auto}
+nav a{color:var(--tinta);text-decoration:none;font-weight:600;padding:8px 0}
+nav a:hover{text-decoration:underline}
+nav .marca{font:400 1.45rem Yeseva,Georgia,serif;margin-right:auto}
+.portada h1{margin-top:48px}
+.portada p{font-size:1.2rem;margin:18px 0 28px;max-width:30em}
+.portada .botones{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:auto}
+.portada .claro:hover{background:#ffdb75}
+
+.paquetes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;border-top:2px solid var(--vino)}
+.paquete{display:flex;flex-direction:column;padding:26px 28px 6px 0}
+.paquete+.paquete{padding-left:28px;border-left:1px solid var(--linea)}
+.paquete .para{color:var(--gris)}
+.precio{font:400 2.7rem/1 Yeseva,Georgia,serif;color:var(--vino);margin:18px 0 4px}
+.paquete ul{list-style:none;padding:0;margin:18px 0 24px}
+.paquete li{padding:7px 0;border-top:1px solid var(--linea)}
+.paquete button{margin-top:auto;align-self:flex-start}
+
+#cotiza{background:var(--vino);color:#fff}
+#cotiza .intro{margin-top:12px;font-size:1.12rem}
+.cotizador{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
+fieldset{border:0;padding:0;margin-bottom:30px}
+legend,.rotulo{display:block;font-weight:700;font-size:1.1rem;padding:0;margin-bottom:12px}
+.opciones{display:flex;flex-wrap:wrap;gap:8px}
+.opciones label{position:relative;cursor:pointer}
+.opciones input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.opciones span{display:flex;align-items:center;min-height:46px;padding:8px 16px;border-radius:10px;box-shadow:inset 0 0 0 1.5px #c98aa3}
+.opciones label:hover span{background:#82204d}
+.opciones input:checked+span{background:var(--sol);color:var(--tinta);box-shadow:none;font-weight:700}
+.opciones input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+#cotiza :focus-visible{outline-color:#fff}
+.invitados{display:flex;align-items:center;gap:18px}
+.invitados output{font:400 2.4rem/1 Yeseva,Georgia,serif;min-width:2.1em;color:var(--sol)}
+input[type=range]{flex:1;accent-color:var(--sol);height:44px;cursor:pointer}
+.mes{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.mes strong{font-size:1.1rem}
+.mes button{width:46px;height:46px;border:0;border-radius:10px;background:#82204d;color:#fff;font-size:1.3rem;cursor:pointer}
+.mes button:disabled{opacity:.35;cursor:default}
+.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.dias b{font-size:.85rem;font-weight:600;color:#eec5d3;padding:4px 0}
+.dias button{height:46px;border:0;border-radius:8px;background:#82204d;color:#fff;cursor:pointer;padding:0}
+.dias button:hover:enabled{background:#a03a68}
+.dias button:disabled{background:none;color:#b77d93;cursor:default}
+.dias button.ocupado{text-decoration:line-through}
+.dias button[aria-pressed=true]{background:var(--sol);color:var(--tinta);font-weight:800}
+.nota{font-size:.95rem;color:#f3d5df;margin-top:10px}
+
+.cuenta{background:#fff;color:var(--tinta);border-radius:14px;padding:26px;position:sticky;top:16px}
+.cuenta dl{margin:14px 0}
+.cuenta dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--linea)}
+.cuenta dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.total strong{font:400 2.6rem/1.1 Yeseva,Georgia,serif;color:var(--vino)}
+.cuenta .chico{color:var(--gris);font-size:.95rem}
+.cuenta label{display:block;font-weight:600;margin:18px 0 6px}
+.cuenta input{width:100%;min-height:50px;padding:10px 14px;border:1.5px solid #a98594;border-radius:10px;background:#fff}
+.cuenta .boton{width:100%;margin-top:14px}
+.error{color:#b00020;font-weight:600;margin-top:10px}
+.error:empty{display:none}
+
+#mensaje{background:#e8ded4;color:var(--tinta)}
+#mensaje .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+#mensaje p{margin-top:14px}
+.globo{background:#d9fdd3;border-radius:14px 14px 4px 14px;padding:18px 20px;white-space:pre-line;overflow-wrap:anywhere;box-shadow:0 2px 5px #0002}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+.galeria{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:260px 260px;gap:10px;margin-top:32px}
+.galeria figure{position:relative;overflow:hidden;border-radius:10px}
+.galeria figure:first-child{grid-row:span 2}
+.galeria figcaption{position:absolute;left:10px;bottom:10px;background:#fff;color:var(--tinta);font-weight:600;font-size:.95rem;padding:4px 12px;border-radius:7px}
+
+#dudas{background:var(--rosa)}
+details{border-top:1px solid #d9adbc}
+details:last-of-type{border-bottom:1px solid #d9adbc}
+.preguntas{margin-top:26px}
+summary{cursor:pointer;font-weight:700;font-size:1.12rem;padding:18px 0}
+details p{padding-bottom:20px;max-width:65ch}
+
+footer{background:var(--sol);padding:48px max(5vw,18px)}
+footer>div{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+footer strong{display:block;font:400 1.4rem Yeseva,Georgia,serif;margin-bottom:8px}
+footer a{color:var(--tinta);font-weight:700}
+
+@media(max-width:860px){
+  .portada{grid-template-columns:minmax(0,1fr);min-height:0}
+  .portada .foto{order:-1;height:38vh;min-height:230px}
+  .portada .texto{padding-block:14px 40px}
+  .portada h1{margin-top:22px}
+  .paquetes,.cotizador,#mensaje .dos,footer>div{grid-template-columns:minmax(0,1fr)}
+  .paquete,.paquete+.paquete{padding:26px 0;border-left:0}
+  .paquete+.paquete{border-top:2px solid var(--vino)}
+  .cuenta{position:static}
+  .galeria{grid-template-columns:1fr 1fr;grid-template-rows:230px 170px 170px}
+  .galeria figure:first-child{grid-row:auto;grid-column:span 2}
+}
+@media(max-width:480px){nav a:not(.marca){display:none}.portada .boton{width:100%}.cuenta{padding:22px 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<p class="aviso">Página de muestra. El salón, los precios y las fechas son ficticios.</p>
+
+<header class="portada">
+  <div class="texto">
+    <nav aria-label="Principal">
+      <a class="marca" href="#" data-nombre>Salón Mirasol</a>
+      <a href="#paquetes">Paquetes</a><a href="#fotos">Fotos</a><a href="#dudas">Dudas</a>
+    </nav>
+    <h1>Tu fiesta para <span data-min>50</span> a <span data-max>250</span> invitados</h1>
+    <p>Elige la fecha, arma tu paquete y conoce el precio en un minuto, sin llamar ni esperar respuesta.</p>
+    <div class="botones"><a class="boton" href="#cotiza">Cotizar mi fiesta</a><a class="boton claro" href="#paquetes">Ver paquetes</a></div>
+  </div>
+  <div class="foto"><img src="img/salon.webp" width="1600" height="1034" alt="Salón con mesas redondas, sillas doradas y candiles" fetchpriority="high"></div>
+</header>
+
+<main>
+<section class="banda" id="paquetes">
+  <h2>Tres paquetes, precio por persona</h2>
+  <div class="paquetes" id="lista"></div>
+</section>
+
+<section class="banda" id="cotiza">
+  <h2>Cotiza tu fiesta</h2>
+  <p class="intro">Mueve las opciones y el total cambia al momento.</p>
+  <form class="cotizador" id="forma" novalidate>
+    <div>
+      <fieldset><legend>¿Qué festejas?</legend><div class="opciones" id="eventos"></div></fieldset>
+      <fieldset>
+        <legend>¿Qué día?</legend>
+        <div class="mes"><button type="button" id="antes" aria-label="Mes anterior">‹</button><strong id="mes" aria-live="polite"></strong><button type="button" id="despues" aria-label="Mes siguiente">›</button></div>
+        <div class="dias" id="dias"></div>
+        <p class="nota">Las fechas tachadas ya están apartadas. De lunes a jueves hay <span id="desc"></span> de descuento en el paquete.</p>
+      </fieldset>
+      <div style="margin-bottom:30px"><label class="rotulo" for="invitados">¿Cuántos invitados?</label>
+        <div class="invitados"><output id="cuantos" for="invitados"></output><input type="range" id="invitados" step="5"></div></div>
+      <fieldset><legend>Paquete</legend><div class="opciones" id="paq"></div></fieldset>
+      <fieldset style="margin:0"><legend>¿Algo más?</legend><div class="opciones" id="extras"></div></fieldset>
+    </div>
+    <div class="cuenta">
+      <h3>Tu cotización</h3>
+      <dl id="detalle"></dl>
+      <div class="total"><span>Total estimado</span><strong id="total" aria-live="polite"></strong></div>
+      <p class="chico" id="anticipo"></p>
+      <label for="nombre">Tu nombre</label>
+      <input id="nombre" autocomplete="name" maxlength="60">
+      <p class="error" id="error" role="alert"></p>
+      <button class="boton">Preparar mi mensaje</button>
+    </div>
+  </form>
+</section>
+
+<section class="banda" id="mensaje" tabindex="-1">
+  <div class="dos">
+    <div>
+      <h2>Así le llega al salón</h2>
+      <p>El cliente manda su cotización completa por WhatsApp. El salón recibe fecha, invitados y paquete desde el primer mensaje, y solo confirma.</p>
+      <div class="acciones"><a class="boton" id="wa" target="_blank" rel="noopener">Abrir en WhatsApp</a><button class="boton claro" type="button" id="copiar">Copiar mensaje</button></div>
+    </div>
+    <div class="globo" id="texto"></div>
+  </div>
+</section>
+
+<section class="banda" id="fotos">
+  <h2>Así se ve en un día de fiesta</h2>
+  <div class="galeria">
+    <figure><img src="img/ceremonia.webp" loading="lazy" alt="Pasillo de ceremonia con arreglos de rosas"><figcaption>Ceremonias</figcaption></figure>
+    <figure><img src="img/mesa.webp" loading="lazy" alt="Mesa larga con flores y servilletas azules"><figcaption>Mesas</figcaption></figure>
+    <figure><img src="img/globos.webp" loading="lazy" alt="Globos de colores en el techo"><figcaption>Cumpleaños</figcaption></figure>
+    <figure><img src="img/banquete.webp" loading="lazy" alt="Banquete servido en charolas"><figcaption>Banquete</figcaption></figure>
+    <figure><img src="img/centro.webp" loading="lazy" alt="Centro de mesa con flores rojas y amarillas"><figcaption>Decoración</figcaption></figure>
+  </div>
+</section>
+
+<section class="banda" id="dudas">
+  <h2>Dudas frecuentes</h2>
+  <div class="preguntas">
+    <details open><summary>¿Cómo aparto mi fecha?</summary><p>Manda tu cotización por WhatsApp. El salón confirma que la fecha siga libre y la aparta con el <span data-anticipo></span> de anticipo.</p></details>
+    <details><summary>¿Puedo llevar mi propia comida?</summary><p>Sí, con el paquete Esencial. Incluye mesas, sillas, mantelería y meseros.</p></details>
+    <details><summary>¿Puedo cambiar el número de invitados después?</summary><p>Sí, hasta 15 días antes de la fiesta, desde <span data-min></span> y hasta <span data-max></span> personas.</p></details>
+    <details><summary>¿Puedo visitar el salón antes?</summary><p>Sí. Pide tu cita por WhatsApp y te enseñan el lugar.</p></details>
+  </div>
+</section>
+</main>
+
+<footer><div>
+  <div><strong data-nombre>Salón Mirasol</strong>Aquí van la dirección, el mapa y el horario del negocio.</div>
+  <div><strong>Tus datos</strong>Esta muestra no guarda ni envía nada: tu nombre solo aparece en el mensaje que tú decides mandar.</div>
+  <div><strong>¿Quieres una así?</strong>La hizo Adán Zenea, desarrollador web en Ecatepec. <a href="https://adanharem.github.io/">Ver más trabajos</a><br>Fotos: Unsplash.</div>
+</div></footer>
+
+<script src="datos.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const pesos = n => "$" + Math.round(n).toLocaleString("es-MX");
+const pct = n => Math.round(n * 100) + "%";
+const poner = (attr, v) => document.querySelectorAll(`[data-${attr}]`).forEach(e => e.textContent = v);
+const clave = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+
+poner("nombre", SALON.nombre); poner("min", SALON.minimo); poner("max", SALON.maximo); poner("anticipo", pct(SALON.anticipo));
+$("desc").textContent = pct(SALON.descuentoEntreSemana);
+
+const ocupada = d => SALON.ocupadas.includes(clave(d)) ||
+  (SALON.ocupadasDeEjemplo && ((d.getDay() === 6 && d.getDate() % 3 !== 0) || (d.getDay() === 0 && d.getDate() % 4 === 1)));
+const elegible = d => d > hoy && !ocupada(d);
+
+// Empieza con un sábado libre, a unos dos meses
+let fecha = new Date(hoy); fecha.setDate(fecha.getDate() + 60);
+for (let i = 0; i < 400 && !(fecha.getDay() === 6 && elegible(fecha)); i++) fecha.setDate(fecha.getDate() + 1);
+let vista = new Date(fecha.getFullYear(), fecha.getMonth(), 1);
+
+const opcion = (tipo, grupo, valor, texto, marcado) => {
+  const l = document.createElement("label"), i = document.createElement("input"), s = document.createElement("span");
+  Object.assign(i, { type: tipo, name: grupo, value: valor, id: `${grupo}-${valor}`.replace(/\s/g, "-"), checked: marcado });
+  s.textContent = texto; l.append(i, s); return l;
+};
+SALON.eventos.forEach((e, i) => $("eventos").append(opcion("radio", "evento", e, e, i === 0)));
+SALON.paquetes.forEach((p, i) => $("paq").append(opcion("radio", "paquete", p.id, `${p.nombre}, ${pesos(p.precio)}`, i === 1)));
+SALON.extras.forEach(x => $("extras").append(opcion("checkbox", "extra", x.id, `${x.nombre}, ${pesos(x.precio)}`, false)));
+Object.assign($("invitados"), { min: SALON.minimo, max: SALON.maximo }); $("invitados").value = 120;
+
+SALON.paquetes.forEach(p => {
+  const a = document.createElement("article"); a.className = "paquete";
+  const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; n.textContent = x; a.append(n); return n; };
+  el("h3", "", p.nombre); el("p", "para", p.para); el("p", "precio", pesos(p.precio)); el("p", "para", "por persona");
+  const u = el("ul", "", ""); p.incluye.forEach(t => { const li = document.createElement("li"); li.textContent = t; u.append(li); });
+  const b = el("button", "boton claro", `Cotizar ${p.nombre}`); b.type = "button";
+  b.onclick = () => { $(`paquete-${p.id}`).checked = true; pintar(); $("cotiza").scrollIntoView(); };
+  $("lista").append(a);
+});
+
+function calendario(enfocar) {
+  const a = vista.getFullYear(), m = vista.getMonth();
+  $("mes").textContent = vista.toLocaleDateString("es-MX", { month: "long", year: "numeric" }).replace(/^./, c => c.toUpperCase());
+  $("antes").disabled = vista <= hoy;
+  $("despues").disabled = (a - hoy.getFullYear()) * 12 + m - hoy.getMonth() >= 18;
+  const c = $("dias"); c.replaceChildren();
+  ["Lu", "Ma", "Mi", "Ju", "Vi", "Sá", "Do"].forEach(t => { const b = document.createElement("b"); b.textContent = t; c.append(b); });
+  const hueco = (vista.getDay() + 6) % 7, n = new Date(a, m + 1, 0).getDate();
+  for (let d = 1; d <= n; d++) {
+    const f = new Date(a, m, d), b = document.createElement("button");
+    b.type = "button"; b.textContent = d;
+    if (d === 1) b.style.gridColumnStart = hueco + 1;
+    const ocup = f > hoy && ocupada(f);
+    b.disabled = !elegible(f); if (ocup) b.className = "ocupado";
+    b.setAttribute("aria-label", f.toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long" }) + (ocup ? ", apartado" : ""));
+    b.setAttribute("aria-pressed", clave(f) === clave(fecha));
+    b.onclick = () => { fecha = f; calendario(true); pintar(); };
+    c.append(b);
+    if (enfocar && clave(f) === clave(fecha)) b.focus();
+  }
+}
+$("antes").onclick = () => { vista = new Date(vista.getFullYear(), vista.getMonth() - 1, 1); calendario(); };
+$("despues").onclick = () => { vista = new Date(vista.getFullYear(), vista.getMonth() + 1, 1); calendario(); };
+
+function pintar() {
+  const n = +$("invitados").value;
+  const evento = document.querySelector("[name=evento]:checked").value;
+  const p = SALON.paquetes.find(x => x.id === document.querySelector("[name=paquete]:checked").value);
+  const extras = SALON.extras.filter(x => $(`extra-${x.id}`).checked);
+  const base = n * p.precio, entre = fecha.getDay() >= 1 && fecha.getDay() <= 4;
+  const desc = entre ? base * SALON.descuentoEntreSemana : 0;
+  const total = base - desc + extras.reduce((s, x) => s + x.precio, 0);
+  const dia = fecha.toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  $("cuantos").textContent = n;
+  const filas = [["Fecha", dia], [`${p.nombre}, ${n} personas`, pesos(base)]];
+  if (desc) filas.push(["Descuento entre semana", "−" + pesos(desc)]);
+  extras.forEach(x => filas.push([x.nombre, pesos(x.precio)]));
+  $("detalle").replaceChildren(...filas.map(([a, b]) => {
+    const d = document.createElement("div"), t = document.createElement("dt"), v = document.createElement("dd");
+    t.textContent = a; v.textContent = b; d.append(t, v); return d;
+  }));
+  $("total").textContent = pesos(total);
+  $("anticipo").textContent = `Apartas con ${pesos(total * SALON.anticipo)} (${pct(SALON.anticipo)}). El salón confirma fecha y precio.`;
+  const nombre = $("nombre").value.trim();
+  const texto = [`Hola, ${nombre ? "soy " + nombre + " y " : ""}quiero apartar en ${SALON.nombre}.`, "",
+    `Evento: ${evento}`, `Fecha: ${dia}`, `Invitados: ${n}`, `Paquete: ${p.nombre}`,
+    ...(extras.length ? [`Extras: ${extras.map(x => x.nombre).join(", ")}`] : []),
+    `Total estimado: ${pesos(total)}`, "", "¿Sigue disponible la fecha?"].join("\n");
+  $("texto").textContent = texto;
+  $("wa").href = `https://wa.me/${SALON.whatsapp}?text=${encodeURIComponent(texto)}`;
+}
+$("forma").addEventListener("input", () => { if ($("nombre").value.trim()) $("error").textContent = ""; pintar(); });
+$("forma").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!$("nombre").value.trim()) { $("error").textContent = "Escribe tu nombre para preparar el mensaje."; $("nombre").focus(); return; }
+  pintar(); $("mensaje").scrollIntoView(); $("mensaje").focus({ preventScroll: true });
+});
+$("copiar").onclick = async () => {
+  try { await navigator.clipboard.writeText($("texto").textContent); $("copiar").textContent = "Mensaje copiado"; }
+  catch { $("copiar").textContent = "No se pudo copiar"; }
+  setTimeout(() => $("copiar").textContent = "Copiar mensaje", 2000);
+};
+calendario(); pintar();
+}
+</script>
+</body>
+</html>
